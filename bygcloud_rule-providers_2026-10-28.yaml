@@ -1,0 +1,335 @@
+# 白月光(BygCloud) rule-providers 定义备份
+# 来源: Clash Verge profile RC5Gbd2VgvfY (55个外挂规则集)
+# 规则集本体=机场镜像的开源项目 dler-io/Rules
+# 备份时间: 2026-10-28 09:35
+rule-providers:
+    ABC:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/6d7e17da97deba365bb7ff912ef313e367303f039a9a581b3d65534cf88b49e3.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/ABC.yaml?generation=20261021T155555Z-4fa41d26
+    Abema TV:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/b18a43926df193da863cc1aed2796596c69833b71e3f380e6cd7c769bc7321b1.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Abema%20TV.yaml?generation=20261021T155555Z-4fa41d26
+    Amazon:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/19449b1596f014530fbfaad69be0629430668ac2fb572a8b492521b0d1fe8438.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Amazon.yaml?generation=20261021T155555Z-4fa41d26
+    Apple:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/ddf0bee8b90d11502deb3b817c242c50a11a43b484983415af1c35f0dbd54931.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Apple.yaml?generation=20261021T155555Z-4fa41d26
+    Apple Music:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/68db4f9e6f0359c70d7bef244c2a3f6b77944e97036d42f5c4e84a8cfdff8e2d.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Apple%20Music.yaml?generation=20261021T155555Z-4fa41d26
+    Apple News:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/23eb7cf0fd0682b11a1d35dc334465fa6ac7b93043cdbba3bbd7b5942487e86d.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Apple%20News.yaml?generation=20261021T155555Z-4fa41d26
+    Apple TV:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/538cd94eba951200b6c1f9ef919ba0a557e9b2bc75177ded58d3b111d11da6d0.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Apple%20TV.yaml?generation=20261021T155555Z-4fa41d26
+    BBC iPlayer:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/df9bf99680540b3ceb80da3ee84359fe9b5fb5fad19d6b35808e3e6a29a5cd62.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/BBC%20iPlayer.yaml?generation=20261021T155555Z-4fa41d26
+    Bilibili:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/6e71aaacc11476499cab9e097e308a065c31d16ec98d0975d09b26f361a9741c.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Bilibili.yaml?generation=20261021T155555Z-4fa41d26
+    Crypto:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/15b870bcf32dfcced26da3e683a3543c5f2150cb9ec86486c5af789a183dd820.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Crypto.yaml?generation=20261021T155555Z-4fa41d26
+    DAZN:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/8c0e3e5552a7309c468bc857266e864b8679cc99341d406f81178399b7352ce2.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/DAZN.yaml?generation=20261021T155555Z-4fa41d26
+    Discord:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/b5c0ec25a0b0a8ff15ee70dcb8ea4199c897b06b57c0076c83387ef7904836cf.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Discord.yaml?generation=20261021T155555Z-4fa41d26
+    Discovery Plus:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/bb8dc65c25620005c428741ebaa8f281736e79e54a9e3d7103b8cf98854a4926.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Discovery%20Plus.yaml?generation=20261021T155555Z-4fa41d26
+    Disney Plus:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/7af09e2b51e609de22fb1adff8d5051da159ac5786684223ff9c84cc40b20d3d.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Disney%20Plus.yaml?generation=20261021T155555Z-4fa41d26
+    Domestic:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/7b37deb2e0f97564369590a475517d1d41d5fc276644d1c2838bca64158e6bb9.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Domestic.yaml?generation=20261021T155555Z-4fa41d26
+    Domestic DNS:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/bf1714ded08b84671e1f09ce411730f1d13f369b552b3e7de4b4366f9244b285.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/bygcloud/domestic-dns.yaml?generation=20261021T155555Z-4fa41d26
+    Domestic IPs:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/e535f2d7f7ac2002c81262984325a06836d39519fc52bd41d6f7784b61509527.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Domestic%20IPs.yaml?generation=20261021T155555Z-4fa41d26
+    F1 TV:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/eafd14d920694e3698becdbac5e962ccc7255c8927aad8bf22ae56ca3b9d0689.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/F1%20TV.yaml?generation=20261021T155555Z-4fa41d26
+    Fox Now:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/73a47b666090ae30c86d16f229b8af9039efd5ac80323ab86676fed025c82816.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Fox%20Now.yaml?generation=20261021T155555Z-4fa41d26
+    Fox+:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/7e9181c88bd18109e6f7e74020ac2868f7f48518b2a142410ac7e35fc07e26e0.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Fox%2B.yaml?generation=20261021T155555Z-4fa41d26
+    Google FCM:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/8d5ffddd05c2088e20b6cffbc57f35a04cb6536839af05d48b5f9e80b78c4586.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Google%20FCM.yaml?generation=20261021T155555Z-4fa41d26
+    HBO Max:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/e550a1f60c99e1d0cb51028062a91cfcefa597e20985bd9d772c81022ea97b4e.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Max.yaml?generation=20261021T155555Z-4fa41d26
+    Hulu:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/5bc7c12c0c42aec7f1da9e17a4daad7f5a9b9f98884dc6d420650a63ce0f4415.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Hulu.yaml?generation=20261021T155555Z-4fa41d26
+    Hulu Japan:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/4a875fbaa0d58d3160b3b7e7d75ef3b993d85d3cf812cad432e8b09948ad81d0.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Hulu%20Japan.yaml?generation=20261021T155555Z-4fa41d26
+    IQ:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/9b9552d4d3072d22834319b785e720c2027fbf03a3b00e33e02834a00f527a28.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/IQ.yaml?generation=20261021T155555Z-4fa41d26
+    IQIYI:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/15b5e9d22d20494ace84b3cfbda1591c832e312637199b6adf5902a1c5ce2458.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/IQIYI.yaml?generation=20261021T155555Z-4fa41d26
+    JOOX:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/8f081d2d01147ed497414817e6604016be374b988ce6f56fafdf1a04e31b6b1c.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/JOOX.yaml?generation=20261021T155555Z-4fa41d26
+    Japonx:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/dbf205538a07d61b074b5330d085f178c676f7a71ac72e2c917da88aa1cb9fc4.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Japonx.yaml?generation=20261021T155555Z-4fa41d26
+    KKBOX:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/63c89c8eb415ae467a42152ca5204b83e12ed2c201c08a433f54bf7ffbdcd25e.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/KKBOX.yaml?generation=20261021T155555Z-4fa41d26
+    LAN:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/566d7a5f565812f5249e4678a4f197d2c21363a3a85c02709e2cbb04961219e0.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/LAN.yaml?generation=20261021T155555Z-4fa41d26
+    Letv:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/d8b881d21200eec09a07e40b1fcc5df33633d4560f5f14aa389b445422609e9e.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Letv.yaml?generation=20261021T155555Z-4fa41d26
+    Microsoft:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/f8be289b78cfae4cc85667fc658ac01d31f4b48798caf18fb44a8c3bf7122feb.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Microsoft.yaml?generation=20261021T155555Z-4fa41d26
+    Netease Music:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/303a71a23517e16544f57305b90ffadc0e76f96f77fda29a24774eb2210efdf7.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Netease%20Music.yaml?generation=20261021T155555Z-4fa41d26
+    Netflix:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/576268275fbb6c85445a37cfcffd4ee79e83ed6a0dacd5aa41afca831fd8c9e1.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Netflix.yaml?generation=20261021T155555Z-4fa41d26
+    Niconico:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/334e40fc84ba03099bd37ccebe26c022016bf32d83dcf29c95528855c7f4e3c2.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Niconico.yaml?generation=20261021T155555Z-4fa41d26
+    PBS:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/101806274022516ec85b26e1e95037a4bd4bc213af8f2c43346dbd453e340acd.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/PBS.yaml?generation=20261021T155555Z-4fa41d26
+    PROXY:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/d23f2be01b43a835f6310da066087cedb861f4cecdf8e7986f9b5e6e5484a602.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Proxy.yaml?generation=20261021T155555Z-4fa41d26
+    Pandora:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/d283c9020a14f74629ff87329370fa68f84d6c075e48766206aaff7aa83f5a59.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Pandora.yaml?generation=20261021T155555Z-4fa41d26
+    PayPal:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/ffbe64da8f4e0a24c97b81170f7ddf0fb327da6d5d67015d2b9f7b9b31111916.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/PayPal.yaml?generation=20261021T155555Z-4fa41d26
+    Pornhub:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/73c77f165f314f007f2c941c959a106c246e39049663674bf58f5488c0cc0f83.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Pornhub.yaml?generation=20261021T155555Z-4fa41d26
+    Scholar:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/d81e6bf03299650834db43f54e41ce2d959eb13568d0787022228d85dfed43eb.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Scholar.yaml?generation=20261021T155555Z-4fa41d26
+    Soundcloud:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/9cbedfc1865f5e9125f6b77191767a2fb5afc15f58a0828224ca7e761866ec5a.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Soundcloud.yaml?generation=20261021T155555Z-4fa41d26
+    Special:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/0f42f473921b90c59c05b4c4bcbc1446d32f0488db4d3647bbc6d7a2b9c8b60f.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Special.yaml?generation=20261021T155555Z-4fa41d26
+    Speedtest:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/02505e6eb923d81f11dd5bd9d96a446da3fe77f74447f021e95bff2c90988af9.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Speedtest.yaml?generation=20261021T155555Z-4fa41d26
+    Spotify:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/4cbf58852ec49ee8818017110a08277e54c9a59700e47c2a5c6c7b9316ac40b6.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Spotify.yaml?generation=20261021T155555Z-4fa41d26
+    Steam:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/619e33cd294789a58c6167fa41076e64e6fb411f66d42f3787c6b6a601656331.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Steam.yaml?generation=20261021T155555Z-4fa41d26
+    Telegram:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/ba28140668992c773f3f774411cbe7c81e4d4ae122749326bd276b15e4f032d5.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Telegram.yaml?generation=20261021T155555Z-4fa41d26
+    Tencent Video:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/3d8a1d71d6e4bfaa47e9f9959b6a7805148aaab123affc68ba3cd1c20aa6ec1c.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Tencent%20Video.yaml?generation=20261021T155555Z-4fa41d26
+    ViuTV:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/7650ac7292ab6b6001003e3a87559f60222fb2bfa9844f2c3128e45dee7f7f7b.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/ViuTV.yaml?generation=20261021T155555Z-4fa41d26
+    WeTV:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/1899436370e89104bb47f2c80b092e8009e32e05eb736d1b4c657061f9ad6896.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/WeTV.yaml?generation=20261021T155555Z-4fa41d26
+    YouTube:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/90c8c71f8f4649c494a7edc1eac2d5322a3d5261e93f188385b7f383d6730c99.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/YouTube.yaml?generation=20261021T155555Z-4fa41d26
+    Youku:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/5481f975080d39cb6948971d950bde0b19cb8e9bf385a4d2ab817a41f54c4054.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/Youku.yaml?generation=20261021T155555Z-4fa41d26
+    encoreTVB:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/52d42299348254ab6ece14ed66fa000cfdd7bda7a11caade143b2859072c3e83.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/encoreTVB.yaml?generation=20261021T155555Z-4fa41d26
+    miHoYo:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/bccbefc160d730b5d3836c8d31d61c243bdbe7f11ab3ee69750e5ddcaa74f334.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/miHoYo.yaml?generation=20261021T155555Z-4fa41d26
+    myTV SUPER:
+        behavior: classical
+        interval: 86400
+        path: ./Rules/versioned/309def4ef448a7b1561bcfea00ae0b04ca67727f670cc8ac24e43f220a37e562.yaml
+        type: http
+        url: https://5yuejwhgyt.todust.cc/rules/dler-io/Rules/main/Clash/Provider/Media/myTV%20SUPER.yaml?generation=20261021T155555Z-4fa41d26
