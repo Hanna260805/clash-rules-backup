@@ -11,7 +11,7 @@ var GROUP_MAIN = "⚡ 常规海外";
 var GROUP_SPLIT = "🇺🇸 独立切区（AI / 流媒体）";
 var GROUP_AUTO_FASTEST = "⚡ 自动选最快";
 
-var TEST_URL = "https://www.gstatic.com/generate_204";
+var TEST_URL = "http://www.gstatic.com/generate_204";
 
 var DUSTIN_BASE = "https://github.com/DustinWin/ruleset_geodata/releases/download/mihomo-ruleset/";
 var METACUBEX_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/";
@@ -20,12 +20,18 @@ var SUKKA_BASE = "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/mas
 var USER_BASE = "https://raw.githubusercontent.com/Hanna260805/clash-rules-backup/main/";
 
 function sortNodesCleanly(names) {
-  var asiaRegex = /(^|[\s\-_])(sg|singapore|jp|japan|tokyo|tw|taiwan)($|[\s\-_0-9])|新加坡|狮城|日本|东京|台湾|彰化/i;
+  var jpRegex = /(^|[\s\-_])(jp|japan|tokyo)($|[\s\-_0-9])|日本|东京/i;
+  var sgRegex = /(^|[\s\-_])(sg|singapore|tw|taiwan)($|[\s\-_0-9])|新加坡|狮城|台湾|彰化/i;
   var usRegex = /(^|[\s\-_])(us|usa|oregon|la)($|[\s\-_0-9])|美国|美西|俄勒冈|洛杉矶/i;
 
   return names.slice().sort(function (a, b) {
-    var aRegion = asiaRegex.test(a) ? 0 : (usRegex.test(a) ? 1 : 2);
-    var bRegion = asiaRegex.test(b) ? 0 : (usRegex.test(b) ? 1 : 2);
+    var aPrem = /premium|骨干/i.test(a) ? 0 : 1;
+    var bPrem = /premium|骨干/i.test(b) ? 0 : 1;
+    if (aPrem !== bPrem) {
+      return aPrem - bPrem;
+    }
+    var aRegion = jpRegex.test(a) ? 0 : (sgRegex.test(a) ? 1 : (usRegex.test(a) ? 2 : 3));
+    var bRegion = jpRegex.test(b) ? 0 : (sgRegex.test(b) ? 1 : (usRegex.test(b) ? 2 : 3));
     if (aRegion !== bRegion) {
       return aRegion - bRegion;
     }
@@ -60,11 +66,14 @@ function main(config) {
     return config;
   }
 
-  // 1. 强制开启每个节点的 udp: true，杜绝 WebRTC / UDP 意外回落直连泄漏
+  // 1. 强制开启 udp: true 防泄漏；将过短的 Hy2 端口跳跃间隔（<120s）拉长到 180s 减轻电信光猫 NAT 抖动
   var allNames = [];
   for (var i = 0; i < proxies.length; i++) {
     if (proxies[i] && proxies[i].name) {
       proxies[i].udp = true;
+      if (proxies[i].type === "hysteria2" && proxies[i].ports && proxies[i]["hop-interval"] && proxies[i]["hop-interval"] < 120) {
+        proxies[i]["hop-interval"] = 180;
+      }
       allNames.push(proxies[i].name);
     }
   }
@@ -92,6 +101,7 @@ function main(config) {
       type: "url-test",
       hidden: true,
       url: TEST_URL,
+      timeout: 5000,
       interval: 300,
       tolerance: 80,
       lazy: true,
@@ -99,11 +109,13 @@ function main(config) {
     }
   ];
 
-  // 4. 基础引擎与零泄漏配置（含 Tailscale 内网放行，兼容未来自托管个人小工具）
+  // 4. 基础引擎与抗晚高峰微丢包保活配置（关闭 unified-delay / tcp-concurrent 防误报红灯与光猫 NAT 抖动）
   config["mode"] = "rule";
   config["ipv6"] = true;
-  config["unified-delay"] = true;
-  config["tcp-concurrent"] = true;
+  config["unified-delay"] = false;
+  config["tcp-concurrent"] = false;
+  config["keep-alive-idle"] = 15;
+  config["keep-alive-interval"] = 15;
   config["find-process-mode"] = "strict";
 
   config["sniffer"] = {
