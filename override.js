@@ -1,11 +1,11 @@
-// 2026 极简双机自动更新 Mihomo 统一覆写脚本（2 旋钮 + 4 节点直选平铺版）
+// 2026 极简双机自动更新 Mihomo 统一覆写脚本（去暗雷满血版：支持 AnyTLS / Hy2-Gecko / Reality）
 // 兼容：Windows/macOS Clash Verge Rev、iOS Clash Mi、Android FlClash
-// 特点：
-//   1. 不含任何节点/密钥/IP，节点与规则彻底解耦
-//   2. 前台仅 2 个直观卡片：「⚡ 常规海外」与「🇺🇸 独立切区（AI / 流媒体）」
-//   3. 彻底解开协议、零套娃：4 个节点（SG-Reality / SG-Hy2 / US-Reality / US-Hy2）直接明牌平铺、一目了然自己选，并附带 1 个可选「⚡ 自动选最快」
-//   4. 底层全量每日自动更新二进制 .mrs 规则（DustinWin 主干 + MetaCubeX HTTPDNS + Sukka/Aethersailor 防偷跑轻补丁）
-//   5. 零误杀：默认不开激进广告拦截（仅静默拦截 HTTPDNS 逃逸与 PCDN）
+// 核心源码级优化：
+//   1. 纯 IPv4 VPS 严格关闭 ipv6 / dns.ipv6 并移除 fake-ip-range6，消除 100ms AAAA 等待与 iOS Happy Eyeballs 撞墙
+//   2. RULE-SET,cnip 与 sukka_ai_ip 均补齐 no-resolve，消除新海外站 +70~250ms 本地 DoH 阻塞
+//   3. 补齐 livekit.cloud / stun / turn 语音专项规则与海外 DoH 解析，杜绝 ChatGPT 语音漏直连/错分
+//   4. 关闭 unified-delay / tcp-concurrent，加 keep-alive 15s + http 测速 5s 超时，防微丢包误报红灯
+//   5. 前台依然保持极简 2 旋钮 + 明牌直选（AnyTLS 置顶秒开，独立切区可单指 Hy2-Gecko 走同 IP 低抖动语音）
 
 var GROUP_MAIN = "⚡ 常规海外";
 var GROUP_SPLIT = "🇺🇸 独立切区（AI / 流媒体）";
@@ -18,6 +18,14 @@ var METACUBEX_BASE = "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat
 var AETHER_BASE = "https://raw.githubusercontent.com/Aethersailor/Custom_OpenClash_Rules/main/rule/";
 var SUKKA_BASE = "https://raw.githubusercontent.com/SukkaLab/ruleset.skk.moe/master/Clash/";
 var USER_BASE = "https://raw.githubusercontent.com/Hanna260805/clash-rules-backup/main/";
+
+function protoRank(name) {
+  if (/anytls/i.test(name)) return 0;
+  if (/reality|vless/i.test(name)) return 1;
+  if (/gecko|single/i.test(name)) return 2;
+  if (/hy2|hysteria/i.test(name)) return 3;
+  return 4;
+}
 
 function sortNodesCleanly(names) {
   var jpRegex = /(^|[\s\-_])(jp|japan|tokyo)($|[\s\-_0-9])|日本|东京/i;
@@ -35,8 +43,8 @@ function sortNodesCleanly(names) {
     if (aRegion !== bRegion) {
       return aRegion - bRegion;
     }
-    var aProto = /reality|vless/i.test(a) ? 0 : 1;
-    var bProto = /reality|vless/i.test(b) ? 0 : 1;
+    var aProto = protoRank(a);
+    var bProto = protoRank(b);
     if (aProto !== bProto) {
       return aProto - bProto;
     }
@@ -66,7 +74,7 @@ function main(config) {
     return config;
   }
 
-  // 1. 强制开启 udp: true 防泄漏；将过短的 Hy2 端口跳跃间隔（<120s）拉长到 180s 减轻电信光猫 NAT 抖动
+  // 1. 强制开启 udp: true 防 WebRTC 泄漏；Hy2 若带端口跳跃且间隔 <120s 自动拉长到 180s；AnyTLS 保底温热会话池
   var allNames = [];
   for (var i = 0; i < proxies.length; i++) {
     if (proxies[i] && proxies[i].name) {
@@ -74,11 +82,16 @@ function main(config) {
       if (proxies[i].type === "hysteria2" && proxies[i].ports && proxies[i]["hop-interval"] && proxies[i]["hop-interval"] < 120) {
         proxies[i]["hop-interval"] = 180;
       }
+      if (proxies[i].type === "anytls") {
+        if (!proxies[i]["idle-session-check-interval"]) proxies[i]["idle-session-check-interval"] = 30;
+        if (!proxies[i]["idle-session-timeout"]) proxies[i]["idle-session-timeout"] = 45;
+        if (typeof proxies[i]["min-idle-session"] === "undefined") proxies[i]["min-idle-session"] = 2;
+      }
       allNames.push(proxies[i].name);
     }
   }
 
-  // 2. 清晰排序：亚洲 Reality → 亚洲 Hy2 → 美西 Reality → 美西 Hy2 → 其他
+  // 2. 清晰排序：东京 Premium (AnyTLS → Reality → Hy2-Gecko) → 其他地区 → 美西
   var orderedNodes = sortNodesCleanly(allNames);
 
   // 3. 极简 2 卡片直选平铺：默认第 1 个节点，随时手动一键切任意地区/协议，末尾保留可选「自动选最快」
@@ -109,9 +122,9 @@ function main(config) {
     }
   ];
 
-  // 4. 基础引擎与抗晚高峰微丢包保活配置（关闭 unified-delay / tcp-concurrent 防误报红灯与光猫 NAT 抖动）
+  // 4. 引擎与抗微卡顿保活配置（纯 IPv4 VPS 必须 ipv6: false，彻底消除 Happy Eyeballs 撞墙）
   config["mode"] = "rule";
-  config["ipv6"] = true;
+  config["ipv6"] = false;
   config["unified-delay"] = false;
   config["tcp-concurrent"] = false;
   config["keep-alive-idle"] = 15;
@@ -138,14 +151,14 @@ function main(config) {
     "route-exclude-address": ["100.64.0.0/10"]
   };
 
-  // 5. 防死锁 DNS 架构：纯 IP proxy-server-nameserver 解耦节点域名解析
+  // 5. 纯 IPv4 防死锁高速 DNS 架构（移除 fake-ip-range6，消除 100ms AAAA 等待）
   config["dns"] = {
     enable: true,
-    ipv6: true,
+    ipv6: false,
     "enhanced-mode": "fake-ip",
     "fake-ip-range": "198.18.0.1/16",
-    "fake-ip-range6": "2001:2::1/48",
     "respect-rules": true,
+    "cache-algorithm": "arc",
     "default-nameserver": [
       "223.5.5.5",
       "119.29.29.29"
@@ -163,7 +176,10 @@ function main(config) {
       "https://dns.google/dns-query"
     ],
     "nameserver-policy": {
-      "+.ts.net": "100.100.100.100"
+      "+.ts.net": "100.100.100.100",
+      "+.livekit.cloud": ["https://dns.cloudflare.com/dns-query", "https://dns.google/dns-query"],
+      "+.turn.*.*": ["https://dns.cloudflare.com/dns-query", "https://dns.google/dns-query"],
+      "+.stun.*.*": ["https://dns.cloudflare.com/dns-query", "https://dns.google/dns-query"]
     },
     "fake-ip-filter": [
       "*.lan",
@@ -171,6 +187,8 @@ function main(config) {
       "*.arpa",
       "*.tailscale.com",
       "*.tailscale.io",
+      "+.livekit.cloud",
+      "+.turn.*.*",
       "+.stun.*.*",
       "+.stun.*.*.*",
       "time.*.com",
@@ -229,7 +247,7 @@ function main(config) {
     cnip: makeProvider(DUSTIN_BASE + "cnip.mrs", "dw_cnip.mrs", "ipcidr", "mrs")
   };
 
-  // 7. 严格按黄金顺序编排规则
+  // 7. 严格按黄金顺序编排规则（所有 IP 规则全部置于域名规则之后且带 no-resolve，零本地 DoH 阻塞）
   config["rules"] = [
     "IP-CIDR,100.64.0.0/10,DIRECT,no-resolve",
     "DOMAIN-SUFFIX,ts.net,DIRECT",
@@ -259,6 +277,9 @@ function main(config) {
     "RULE-SET,sukka_game_dl,DIRECT",
     "RULE-SET,aether_direct,DIRECT",
 
+    // ChatGPT 语音 LiveKit + 全量 AI + 流媒体（走独立切区卡片：平时可跟常规，也可单指 Hy2-Gecko 同 IP 跑低抖动语音）
+    "DOMAIN-SUFFIX,livekit.cloud," + GROUP_SPLIT,
+    "DOMAIN-KEYWORD,livekit," + GROUP_SPLIT,
     "RULE-SET,ai," + GROUP_SPLIT,
     "RULE-SET,sukka_apple_ai," + GROUP_SPLIT,
     "RULE-SET,youtube," + GROUP_SPLIT,
@@ -270,10 +291,11 @@ function main(config) {
 
     "RULE-SET,cn,DIRECT",
 
-    "RULE-SET,sukka_ai_ip," + GROUP_SPLIT,
+    // 所有 IP 规则集一律加 no-resolve，绝不阻塞海外域名首包！
+    "RULE-SET,sukka_ai_ip," + GROUP_SPLIT + ",no-resolve",
     "RULE-SET,netflixip," + GROUP_SPLIT + ",no-resolve",
     "RULE-SET,telegramip," + GROUP_MAIN + ",no-resolve",
-    "RULE-SET,cnip,DIRECT",
+    "RULE-SET,cnip,DIRECT,no-resolve",
 
     "MATCH," + GROUP_MAIN
   ];
