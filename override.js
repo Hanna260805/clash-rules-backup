@@ -21,10 +21,13 @@ var USER_BASE = "https://raw.githubusercontent.com/Hanna260805/clash-rules-backu
 
 function protoRank(name) {
   if (/anytls/i.test(name)) return 0;
-  if (/reality|vless/i.test(name)) return 1;
-  if (/gecko|single/i.test(name)) return 2;
-  if (/hy2|hysteria/i.test(name)) return 3;
-  return 4;
+  if (/brutal|trojan/i.test(name)) return 1;
+  if (/reality|vless/i.test(name)) return 2;
+  if (/tuic/i.test(name)) return 3;
+  if (/gecko/i.test(name)) return 4;
+  if (/single/i.test(name)) return 5;
+  if (/hy2|hysteria/i.test(name)) return 6;
+  return 7;
 }
 
 function sortNodesCleanly(names) {
