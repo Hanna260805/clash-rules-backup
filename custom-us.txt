@@ -1,0 +1,6 @@
+# 个人 1% 独立切区（AI / 流媒体）补充清单
+# 命中这里的域名默认跟常规海外（平时走新加坡），当你在界面把「🇺🇸 独立切区」切到美西时，它们会单独切去美西
+# 格式：每行一个域名，+.example.com 表示匹配主域及所有子域
+
+# Google Antigravity / CloudCode 沙盒补充域
+daily-cloudcode-pa.sandbox.googleapis.com

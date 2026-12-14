@@ -1,0 +1,12 @@
+# 个人 1% 强制直连清单（优先级最高，永远直连本地宽带）
+# 格式：每行一个域名，+.example.com 表示匹配主域及所有子域；# 开头为注释
+# 改完提交后，电脑 Clash / 苹果 Clash Mi 后台自动更新（或点刷新规则集立刻生效）
+
+# === 防 200 GiB 自建 VPS 偷跑大流量护栏 ===
++.icloud-content.com
++.apple-cloudkit.com
++.cdn.hf.co
+cas-bridge.xethub.hf.co
++.files.1drv.com
+
+# === 按需在下方追加你遇到的国内漏网直连站点 ===
