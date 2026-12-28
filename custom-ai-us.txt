@@ -1,0 +1,38 @@
+# 个人 AI 专线清单：不支持香港的服务，强制走美西（配置里指向「🤖 AI专线」组）
+#
+# 格式：每行一个域名，+.example.com 表示匹配主域及所有子域；无前缀为精确域名；# 开头为注释
+# 为什么单独一份：上游 AI 大分类（v2fly category-ai-!cn 等）会把这批域名归进大分类，
+# 分类的指向由配置决定、容易走错出口；本清单在配置里排在所有规则集之前，
+# 上游怎么归类都越不过它。维护依据：各厂商官方支持地区名单（2026-12-28 核查）。
+
+# Google AI Studio / Gemini API
+aistudio.google.com
+ai.google.dev
+generativelanguage.googleapis.com
+
+# Gemini Notebook（原 NotebookLM）：网页域名 + App 接口域名
+notebooklm.google.com
+notebook.google.com
+notebooklm-pa.googleapis.com
+notebooklm.googleapis.com
++.notebook.google
++.notebooklm.google
+
+# Google Labs（Pomelli 等，香港未开放）
++.labs.google
++.labs.google.com
+
+# OpenAI / ChatGPT
++.openai.com
++.chatgpt.com
++.oaistatic.com
++.oaiusercontent.com
+
+# Anthropic / Claude
++.anthropic.com
++.claude.ai
++.claude.com
++.claudeusercontent.com
+
+# Meta 模型 API（dev.meta.ai、api.meta.ai 均为 meta.ai 子域，一并覆盖）
++.meta.ai
